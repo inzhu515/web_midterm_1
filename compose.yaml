@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: web_resume_image:latest
+    container_name: web_resume_gen
+    command: ["poetry", "run", "python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "${DOCKER_WEB_PORT:-8000}:8000"
+
+    env_file:
+      - .env
+
+    networks:
+      - web_resume_net
+
+networks:
+  web_resume_net:
+    driver: bridge
+    name: web_resume_net

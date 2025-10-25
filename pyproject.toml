@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "resume"
+version = "0.1.0"
+description = "A simple resume generator website."
+authors = ["Inzhu Galymbekqyzy <31943@iitu.edu.kz>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+django = "^5.0"
+reportlab = "^4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

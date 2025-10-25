@@ -1,0 +1,46 @@
+{% extends 'generator/base.html' %}
+{% load form_filters %}
+
+{% block title %}Resume Form{% endblock %}
+
+{% block content %}
+<h2>Enter Your Information</h2>
+<p class="text-muted">Fill out the form below to generate a professional resume in PDF format.</p>
+<hr class="my-4">
+
+<!-- IMPROVEMENT: DISPLAY NON-FIELD ERRORS (E.G., SERVER-SIDE ISSUES) -->
+{% if form.non_field_errors %}
+<div class="alert alert-danger">
+    {% for error in form.non_field_errors %}
+    <p>{{ error }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <!-- IMPROVEMENT: REFACTORED FORM LAYOUT TO INCLUDE LABELS AND ERRORS FOR EACH FIELD -->
+    {% for field in form %}
+    <div class="mb-3">
+        {{ field.label_tag }}
+
+        {% if field.name == 'experience' or field.name == 'skills' %}
+        {{ field|add_class:"form-control" }}
+        {% else %}
+        {{ field|add_class:"form-control" }}
+        {% endif %}
+
+        {% if field.help_text %}
+        <small class="form-text text-muted">{{ field.help_text }}</small>
+        {% endif %}
+
+        {% for error in field.errors %}
+        <div class="alert alert-danger mt-1 p-1">{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary btn-lg mt-3">Generate PDF Resume</button>
+</form>
+{% endblock %}
